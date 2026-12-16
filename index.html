@@ -1,0 +1,28 @@
+---
+layout: profile
+---
+{% capture source %}{% include_relative README.md %}{% endcapture %}
+{% assign parts = source | split: '<!-- end of introduction -->' %}
+<header class="intro">
+  <div class="profile">
+    <h1>{{ site.title | escape }}</h1>
+    <p>{{ site.role | escape }}<br>{{ site.affiliation | escape }}</p>
+    <div class="profile-links">
+      <a href="mailto:levi.li@utah.edu" title="levi.li@utah.edu">
+        <img src="assets/icons/envelope.svg" width="20" height="20" alt="Email Levi Li">
+      </a>
+      <a href="https://github.com/HKJL10201" title="GitHub">
+        <img src="assets/icons/github.svg" width="20" height="20" alt="GitHub profile">
+      </a>
+      <a href="https://dblp.org/pid/332/3196.html" title="DBLP">
+        <img src="assets/icons/dblp.png" width="20" height="20" alt="DBLP publications">
+      </a>
+    </div>
+  </div>
+  <div class="bio">
+    {% if parts.size > 1 %}{{ parts[0] | markdownify }}{% endif %}
+  </div>
+</header>
+<main id="content">
+  {{ parts | last | markdownify }}
+</main>

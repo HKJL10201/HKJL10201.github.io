@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ site.title | escape }} studies smart contract and AI agent security at the {{ site.affiliation | escape }}.">
+  <title>{{ site.title | escape }} · {{ site.affiliation | escape }}</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #353a40;
+      background: white;
+      font: 1rem/1.55 "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+    }
+    .page { width: min(54rem, calc(100% - 3rem)); margin: 3.5rem auto 4rem; }
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(14rem, .85fr) minmax(0, 1.7fr);
+      align-items: start;
+      column-gap: 3rem;
+      padding-bottom: 1.65rem;
+      border-bottom: 1px solid #d8dde0;
+    }
+    h1, h2, strong { color: #25292d; }
+    h1 { margin: 0 0 .35rem; font-size: 2rem; line-height: 1.12; letter-spacing: -.025em; }
+    .profile p { margin: 0 0 .4rem; color: #48525a; }
+    .profile-links {
+      display: flex;
+      gap: .35rem;
+    }
+    .profile-links a {
+      display: grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: .25rem;
+    }
+    .profile-links a:hover {
+      background: #f0f4f6;
+    }
+    .bio p { margin: 0; }
+    .bio p + p { font-size: .93rem; margin-top: .65rem; }
+    a { color: #216487; text-decoration: underline; text-decoration-color: #adc4d0; text-underline-offset: .16em; }
+    a:hover { color: #134765; text-decoration-color: currentColor; }
+    a:focus-visible { outline: 2px solid #216487; outline-offset: 3px; }
+    h2 { margin: 1.85rem 0 .65rem; font-size: 1.3rem; line-height: 1.25; letter-spacing: -.012em; }
+    main p, main ul { margin: 0 0 .85rem; }
+    main ul { padding-left: 1.3rem; }
+    main li + li { margin-top: .2rem; }
+    @media (max-width: 42rem) {
+      .page { width: calc(100% - 2.5rem); margin: 1.8rem auto 2.5rem; }
+      .intro { grid-template-columns: 1fr; row-gap: 1.1rem; padding-bottom: 1.3rem; }
+      h1 { font-size: 1.85rem; }
+      h2 { margin-top: 1.55rem; }
+    }
+    @media print {
+      .page { width: 100%; margin: 0; }
+      .intro { grid-template-columns: 1fr 2fr; gap: 1rem; }
+      h2 { break-after: avoid; }
+      p, li { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    {{ content }}
+  </div>
+</body>
+</html>
